@@ -20,8 +20,13 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'name',
-        'email',
+        'no_wa',
         'password',
+        'usia',
+        'jenis_kelamin',
+        'alamat',
+        'role',
+        'kontak_pemulihan',
     ];
 
     /**
@@ -42,8 +47,32 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public static function normalizeWa(?string $no): string
+    {
+        $no = preg_replace('/\D+/', '', $no ?? '');
+        if (str_starts_with($no, '0'))  return '62' . substr($no, 1);
+        if (str_starts_with($no, '8'))  return '62' . $no;
+        return $no; // sudah 62...
+    }
+
+    public function businesses()    
+    { 
+        return $this->hasMany(Business::class); 
+    }
+    public function applications()  
+    { 
+        return $this->hasMany(Application::class); 
+    }
+    public function workHistories() 
+    {
+         return $this->hasMany(WorkHistory::class); 
+    }
+    public function reports()       
+    { 
+        return $this->hasMany(Report::class); 
     }
 }

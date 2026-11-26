@@ -1,0 +1,128 @@
+:root{
+  --teal:#0F766E; --teal-dark:#0B5F58; --ink:#0F2A27; --muted:#5B6B68;
+  --line:#CBD5D3; --mint:#EAF6F3;
+  --danger:#B42318; --danger-bg:#FEF3F2;
+  --success:#067647; --success-bg:#ECFDF3;
+  --radius:8px;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0; color:var(--ink); background:#fff; line-height:1.5;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ===== Layout dua kolom ===== */
+.auth{display:grid; grid-template-columns:45% 1fr; min-height:100vh}
+
+.auth__brand{
+  display:flex; flex-direction:column; color:#fff; padding:64px 68px;
+  background:
+    linear-gradient(180deg, rgba(8,72,60,.80), rgba(8,58,49,.92)),
+    var(--auth-bg, none) 15% center/cover no-repeat,
+    #0B4F3F;
+}
+.auth__logo{display:flex; align-items:center; gap:4px; font-size:32px; font-weight:800; letter-spacing:.02em}
+.auth__logo img{height:76px; width:76px; margin:-14px 0 -14px -14px}
+.auth__copy{margin-top:auto; margin-bottom:22vh}
+.auth__copy h2{margin:0 0 16px; font-size:40px; line-height:1.2; font-weight:700; max-width:460px}
+.auth__copy p{margin:0; font-size:16px; max-width:460px; opacity:.95}
+
+.auth__main{display:flex; align-items:center; justify-content:center; padding:48px 24px}
+.auth__card{width:100%; max-width:480px}
+
+.auth__title{margin:0 0 12px; font-size:32px; line-height:1.2; font-weight:700}
+.auth__subtitle{margin:0 0 24px; font-size:15px; color:var(--muted)}
+.auth__switch{margin:24px 0 0; text-align:center; font-size:14px; color:var(--muted)}
+.auth__legal{margin:16px 0 0; text-align:center; font-size:13px; color:var(--muted)}
+
+/* ===== Tautan ===== */
+.link{color:var(--teal); font-weight:700; text-decoration:underline; text-underline-offset:3px}
+.link:hover{color:var(--teal-dark)}
+.link:focus-visible,.btn:focus-visible{outline:3px solid rgba(15,118,110,.35); outline-offset:2px; border-radius:4px}
+
+/* ===== Field ===== */
+.field{margin-bottom:20px}
+.field__label{display:block; margin-bottom:8px; font-size:14px; font-weight:500}
+.field__control{position:relative}
+.field__input{
+  width:100%; height:54px; padding:0 16px; font:inherit; font-size:16px; color:var(--ink);
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+}
+.field__input::placeholder{color:#6B7A77}
+.field__input:focus{outline:none; border-color:var(--teal); box-shadow:0 0 0 3px rgba(15,118,110,.18)}
+.field__input.has-toggle{padding-right:52px}
+.field__input.is-invalid{border-color:var(--danger)}
+.field__input.is-invalid:focus{box-shadow:0 0 0 3px rgba(180,35,24,.15)}
+.field__hint{margin:6px 0 0; font-size:13px; color:var(--muted)}
+.field__error{display:flex; gap:6px; align-items:flex-start; margin:6px 0 0; font-size:13px; color:var(--danger)}
+.field__error svg{flex:none; margin-top:2px}
+.field__aside{display:flex; justify-content:flex-end; margin:-8px 0 20px; font-size:14px}
+
+.field__toggle{
+  position:absolute; top:50%; right:8px; transform:translateY(-50%);
+  width:40px; height:40px; display:grid; place-items:center;
+  background:none; border:0; border-radius:6px; color:#4B5A57; cursor:pointer;
+}
+.field__toggle:focus-visible{outline:3px solid rgba(15,118,110,.35)}
+.field__toggle .icon-visible{display:none}
+.field__toggle[aria-pressed="true"] .icon-visible{display:block}
+.field__toggle[aria-pressed="true"] .icon-hidden{display:none}
+
+/* ===== Kartu peran ===== */
+.roles{border:0; margin:0 0 20px; padding:0; min-width:0}
+.roles legend{padding:0; margin-bottom:8px; font-size:14px; font-weight:500}
+.roles__grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.role{display:block; cursor:pointer}
+.role__input{position:absolute; opacity:0; width:1px; height:1px; pointer-events:none}
+.role__card{
+  position:relative; display:block; height:100%; min-height:96px; padding:16px 40px 16px 16px;
+  background:#fff; border:1px solid var(--line); border-radius:var(--radius);
+}
+.role__title{display:block; font-size:12px; font-weight:700; letter-spacing:.03em}
+.role__desc{display:block; margin-top:8px; font-size:13px; line-height:1.4; color:var(--muted)}
+.role__check{
+  position:absolute; top:12px; right:12px; width:20px; height:20px; border-radius:50%;
+  background:var(--teal); display:grid; place-items:center; opacity:0;
+}
+.role__input:checked + .role__card{background:var(--mint); border-color:var(--teal); box-shadow:0 0 0 1px var(--teal)}
+.role__input:checked + .role__card .role__check{opacity:1}
+.role__input:focus-visible + .role__card{outline:3px solid rgba(15,118,110,.35); outline-offset:2px}
+
+/* ===== Tombol ===== */
+.btn{
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  width:100%; height:54px; padding:0 20px; font:inherit; font-size:16px; font-weight:600;
+  border:0; border-radius:var(--radius); cursor:pointer; text-decoration:none;
+}
+.btn--primary{background:var(--teal); color:#fff}
+.btn--primary:hover{background:var(--teal-dark)}
+.btn:disabled{opacity:.75; cursor:not-allowed}
+.btn__spinner{
+  display:none; width:18px; height:18px; border-radius:50%;
+  border:2px solid rgba(255,255,255,.4); border-top-color:#fff; animation:spin .7s linear infinite;
+}
+.btn.is-loading .btn__spinner{display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== Alert ===== */
+.alert{margin-bottom:20px; padding:12px 14px; border-radius:var(--radius); font-size:14px}
+.alert--error{background:var(--danger-bg); color:var(--danger); border:1px solid #FDA29B}
+.alert--success{background:var(--success-bg); color:var(--success); border:1px solid #ABEFC6}
+
+/* ===== Halaman teks (lupa sandi, 429) ===== */
+.auth__text{margin:0 0 24px; font-size:16px; color:var(--ink)}
+.auth__back{display:block; margin-top:24px; text-align:center; font-size:14px}
+
+/* ===== Mobile ===== */
+@media (max-width:1023px){
+  .auth{grid-template-columns:1fr}
+  .auth__brand{padding:24px 20px; gap:12px}
+  .auth__logo{font-size:24px}
+  .auth__logo img{height:56px; width:56px; margin:-10px 0 -10px -10px}
+  .auth__copy{margin:0}
+  .auth__copy h2{font-size:18px; margin:0; max-width:none}
+  .auth__copy p{display:none}
+  .auth__main{align-items:flex-start; padding:28px 20px 40px}
+  .auth__title{font-size:28px}
+}

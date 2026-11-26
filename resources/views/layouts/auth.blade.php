@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title') - SAMBEN</title>
+    <link rel="icon" type="image/svg" href="{{ asset('images/logo-samben.svg') }}">
+    <link rel="stylesheet" href="{{ asset('css/auth.css') }}">
+</head>
+<body>
+<div class="auth">
+    <aside class="auth__brand" style="--auth-bg: url('{{ asset('images/auth-bg.jpg') }}')">
+        <div class="auth__logo">
+            <img src="{{ asset('images/logo-samben.svg') }}" alt="" width="76" height="76">
+            <span>SAMBEN</span>
+        </div>
+
+        <div class="auth__copy">
+            <h2>Peluang terhubung.<br>Usaha bertumbuh.</h2>
+            <p>Temukan talenta atau pekerjaan yang tepat di sekitar Anda. Bersama, kita bantu UMKM lokal terus bertumbuh.</p>
+        </div>
+    </aside>
+
+    <main class="auth__main">
+        <div class="auth__card">
+            @yield('content')
+        </div>
+    </main>
+</div>
+<script src="{{ asset('js/auth.js') }}" defer></script>
+</body>
+</html>
