@@ -22,7 +22,7 @@ class AuthController extends Controller
         $data = $request->validated();
 
         $user = User::create([
-            'name'     => $data['name'],
+            'nama'     => $data['name'],
             'no_wa'    => $data['no_wa'],
             'password' => $data['password'],
             'role'     => $data['role'],      // sudah lolos in:pencari,pemilik

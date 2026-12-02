@@ -10,10 +10,10 @@
 <body>
 <div class="auth">
     <aside class="auth__brand" style="--auth-bg: url('{{ asset('images/auth-bg.jpg') }}')">
-        <div class="auth__logo">
+        <a href="{{ route('home') }}" class="auth__logo" aria-label="Kembali ke beranda SAMBEN">
             <img src="{{ asset('images/logo-samben.svg') }}" alt="" width="76" height="76">
             <span>SAMBEN</span>
-        </div>
+        </a>
 
         <div class="auth__copy">
             <h2>Peluang terhubung.<br>Usaha bertumbuh.</h2>

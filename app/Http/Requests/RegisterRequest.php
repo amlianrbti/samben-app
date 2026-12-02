@@ -6,7 +6,7 @@ protected function prepareForValidation(): void
 public function rules(): array
 {
     return [
-        'name'     => ['required', 'string', 'max:100'],
+        'nama'     => ['required', 'string', 'max:100'],
         'no_wa'    => ['required', 'regex:/^628\d{8,11}$/', 'unique:users,no_wa'],
         'password' => ['required', 'string', 'min:6', 'confirmed'],
         'role'     => ['required', 'in:pencari,pemilik'],

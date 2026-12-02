@@ -126,3 +126,5 @@ body{
   .auth__main{align-items:flex-start; padding:28px 20px 40px}
   .auth__title{font-size:28px}
 }
+a.auth__logo{color:inherit;text-decoration:none}
+a.auth__logo:focus-visible{outline:3px solid #fff;outline-offset:6px;border-radius:8px}

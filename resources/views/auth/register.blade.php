@@ -9,7 +9,7 @@
     <form method="POST" action="{{ url('/daftar') }}" data-auth-form>
         @csrf
 
-        @php $role = old('role', 'pemilik'); @endphp
+        @php $role = old('role', in_array(request('role'), ['pencari', 'pemilik']) ? request('role') : 'pemilik'); @endphp
         <fieldset class="roles">
             <legend>Pilih peran Anda</legend>
             <div class="roles__grid">

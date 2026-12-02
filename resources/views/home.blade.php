@@ -24,7 +24,7 @@ boxShadow:{soft:'0 10px 30px -5px rgba(16,63,54,.07)',card:'0 4px 20px -2px rgba
 
 <!-- NAVBAR -->
 <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-20">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
   <a href="#" class="flex items-center gap-3" aria-label="Beranda SAMBEN">
     <img src="{{ asset('images/sambenLogo.png') }}" alt="Logo SAMBEN" class="w-10 h-10 object-contain">
     <span class="text-2xl font-extrabold tracking-tight">SAMBEN</span>
@@ -36,8 +36,8 @@ boxShadow:{soft:'0 10px 30px -5px rgba(16,63,54,.07)',card:'0 4px 20px -2px rgba
     <a href="#faq" class="hover:text-samben-tealDark py-2">Bantuan (FAQ)</a>
   </nav>
   <div class="hidden sm:flex items-center gap-3">
-    <a href="/login?role=pencari" class="px-5 py-2.5 rounded-xl text-sm font-bold border border-samben-green/20 hover:border-samben-green hover:bg-samben-tint transition">Masuk</a>
-    <a href="/register?role=pencari" class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-samben-green hover:bg-samben-greenHover transition">Daftar</a>
+    <a href="{{ route('login') }}" class="px-5 py-2.5 rounded-xl text-sm font-bold border border-samben-green/20 hover:border-samben-green hover:bg-samben-tint transition">Masuk</a>
+    <a href="{{ route('register', ['role' => 'pencari']) }}" class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-samben-green hover:bg-samben-greenHover transition">Daftar</a>
   </div>
   <button type="button" id="menuBtn" onclick="toggleMenu()" class="lg:hidden p-2.5 rounded-xl border border-gray-200 hover:bg-samben-tint" aria-label="Buka menu" aria-expanded="false">
     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -49,23 +49,23 @@ boxShadow:{soft:'0 10px 30px -5px rgba(16,63,54,.07)',card:'0 4px 20px -2px rgba
   <a href="#keunggulan" onclick="toggleMenu()" class="block px-4 py-3 rounded-xl font-semibold hover:bg-samben-tint">Keunggulan</a>
   <a href="#faq" onclick="toggleMenu()" class="block px-4 py-3 rounded-xl font-semibold hover:bg-samben-tint">Bantuan (FAQ)</a>
   <div class="pt-3 border-t border-gray-100 grid grid-cols-2 gap-3">
-    <a href="/login?role=pencari" class="py-3 rounded-xl text-sm font-bold text-center border border-samben-green/20">Masuk</a>
-    <a href="/register?role=pemilik" class="py-3 rounded-xl text-sm font-bold text-center text-white bg-samben-green">+ Pasang Lowongan</a>
+    <a href="{{ route('login') }}" class="py-3 rounded-xl text-sm font-bold text-center border border-samben-green/20">Masuk</a>
+    <a href="{{ route('register', ['role' => 'pemilik']) }}" class="py-3 rounded-xl text-sm font-bold text-center text-white bg-samben-green">+ Pasang Lowongan</a>
   </div>
 </div>
 </header>
 
 <main>
 <!-- HERO -->
-<section class="relative bg-samben-tint pt-10 pb-16 lg:pt-16 lg:pb-24 overflow-hidden">
+<section class="relative bg-samben-tint pt-6 pb-10 lg:pt-6 lg:pb-8 lg:min-h-[calc(100vh-4rem)] lg:flex lg:items-center overflow-hidden">
 <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-samben-teal/5 blur-3xl"></div>
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-  <div class="lg:col-span-7 space-y-6">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+  <div class="lg:col-span-7 space-y-4">
     <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-samben-green/10">
       <span class="w-2.5 h-2.5 rounded-full bg-samben-orange"></span>
       <span class="text-xs sm:text-sm font-bold">Lowongan kerja informal terdekat, radius 1–5 km</span>
     </div>
-    <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-extrabold leading-[1.12] tracking-tight">Peluang terhubung.<br><span class="text-samben-tealDark">Usaha bertumbuh.</span></h1>
+    <h1 class="text-4xl sm:text-5xl lg:text-[46px] font-extrabold leading-[1.12] tracking-tight">Peluang terhubung.<br><span class="text-samben-tealDark">Usaha bertumbuh.</span></h1>
     <p class="text-base sm:text-lg text-samben-green/75 leading-relaxed max-w-2xl">Menghubungkan pemilik UMKM dan pencari kerja di sekitar Anda. Lamar satu tombol, terhubung langsung via WhatsApp.</p>
 
     <form id="heroForm" onsubmit="heroSearch(event)" class="bg-white p-3 rounded-2xl shadow-soft border border-gray-100">
@@ -121,25 +121,25 @@ boxShadow:{soft:'0 10px 30px -5px rgba(16,63,54,.07)',card:'0 4px 20px -2px rgba
 </section>
 
 <!-- DUA PERAN -->
-<section class="py-14 lg:py-20">
+<section class="py-10 lg:py-12">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
   <div class="rounded-3xl bg-samben-orangeBg border border-samben-orange/25 p-7 sm:p-9 space-y-3.5">
     <h2 class="text-2xl font-extrabold">Untuk pemilik usaha</h2>
     <p class="text-sm sm:text-[15px] text-samben-green/75 leading-relaxed">Pasang lowongan harian atau bulanan dalam hitungan menit. Seleksi pelamar dan kirim undangan wawancara lewat WhatsApp.</p>
-    <a href="/register?role=pemilik" class="inline-block px-6 py-3 rounded-xl bg-samben-green hover:bg-samben-greenHover text-white text-sm font-bold transition">Pasang lowongan gratis</a>
+    <a href="{{ route('register', ['role' => 'pemilik']) }}" class="inline-block px-6 py-3 rounded-xl bg-samben-green hover:bg-samben-greenHover text-white text-sm font-bold transition">Pasang lowongan gratis</a>
   </div>
   <div class="rounded-3xl bg-samben-tealBg border border-samben-teal/25 p-7 sm:p-9 space-y-3.5">
     <h2 class="text-2xl font-extrabold">Untuk pencari kerja</h2>
     <p class="text-sm sm:text-[15px] text-samben-green/75 leading-relaxed">Temukan lowongan terdekat tanpa syarat rumit. Buat profil dan CV sederhana, lalu lamar dengan satu tombol.</p>
-    <a href="/register?role=pencari" class="inline-block px-6 py-3 rounded-xl bg-samben-tealDark hover:bg-samben-green text-white text-sm font-bold transition">Buat profil dan lamar</a>
+    <a href="{{ route('register', ['role' => 'pencari']) }}" class="inline-block px-6 py-3 rounded-xl bg-samben-tealDark hover:bg-samben-green text-white text-sm font-bold transition">Buat profil dan lamar</a>
   </div>
 </div>
 </section>
 
 <!-- KATEGORI -->
-<section id="kategori" class="py-14 lg:py-20 bg-samben-tint border-y border-gray-100">
+<section id="kategori" class="py-10 lg:py-12 bg-samben-tint border-y border-gray-100">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
     <div><h2 class="text-2xl sm:text-3xl font-extrabold">Kategori usaha populer</h2><p class="text-sm sm:text-base text-samben-green/70 mt-1">Pilih bidang usaha yang sesuai dengan keahlianmu</p></div>
     <button type="button" onclick="resetFilters()" class="self-start text-sm font-bold text-samben-tealDark underline underline-offset-4">Reset filter</button>
   </div>
@@ -148,7 +148,7 @@ boxShadow:{soft:'0 10px 30px -5px rgba(16,63,54,.07)',card:'0 4px 20px -2px rgba
 </section>
 
 <!-- LOWONGAN -->
-<section id="lowongan" class="py-16 lg:py-24">
+<section id="lowongan" class="py-12 lg:py-16">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
   <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 mb-8">
     <div>
@@ -174,9 +174,9 @@ boxShadow:{soft:'0 10px 30px -5px rgba(16,63,54,.07)',card:'0 4px 20px -2px rgba
 </section>
 
 <!-- KEUNGGULAN -->
-<section id="keunggulan" class="py-16 lg:py-24 bg-samben-tint border-y border-gray-100">
+<section id="keunggulan" class="py-12 lg:py-16 bg-samben-tint border-y border-gray-100">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-  <div class="text-center max-w-2xl mx-auto mb-14">
+  <div class="text-center max-w-2xl mx-auto mb-8">
     <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">Cara kerja dan keunggulan Samben</h2>
     <p class="text-sm sm:text-base text-samben-green/70 mt-3">Pencari kerja cepat mendapat penghasilan dekat rumah, pemilik UMKM cepat menemukan tim tepercaya.</p>
   </div>
@@ -189,9 +189,9 @@ boxShadow:{soft:'0 10px 30px -5px rgba(16,63,54,.07)',card:'0 4px 20px -2px rgba
 </section>
 
 <!-- FAQ -->
-<section id="faq" class="py-16 lg:py-24">
+<section id="faq" class="py-12 lg:py-16">
 <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-  <div class="text-center mb-12">
+  <div class="text-center mb-8">
     <h2 class="text-2xl sm:text-3xl font-extrabold">Pertanyaan yang sering diajukan</h2>
     <p class="text-sm sm:text-base text-samben-green/70 mt-2">Panduan melamar, memasang lowongan, dan menjaga keamanan.</p>
   </div>
@@ -200,7 +200,7 @@ boxShadow:{soft:'0 10px 30px -5px rgba(16,63,54,.07)',card:'0 4px 20px -2px rgba
 </section>
 
 <!-- CTA -->
-<section class="pb-10 lg:pb-16">
+<section class="pb-8 lg:pb-10">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
   <div class="rounded-3xl bg-samben-green px-6 py-12 sm:px-12 sm:py-16 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
     <div class="max-w-2xl space-y-3">
@@ -208,7 +208,7 @@ boxShadow:{soft:'0 10px 30px -5px rgba(16,63,54,.07)',card:'0 4px 20px -2px rgba
       <p class="text-sm sm:text-base text-white/80">Mulai cari kerja di sekitar rumah atau temukan tenaga kerja andal untuk usahamu hari ini.</p>
     </div>
     <div class="flex flex-col sm:flex-row gap-3.5 shrink-0">
-      <a href="/register?role=pencari" class="px-7 py-3.5 rounded-xl bg-samben-orange hover:bg-samben-orangeHover text-samben-green font-extrabold text-sm text-center transition">Daftar sekarang</a>
+      <a href="{{ route('register', ['role' => 'pencari']) }}" class="px-7 py-3.5 rounded-xl bg-samben-orange hover:bg-samben-orangeHover text-samben-green font-extrabold text-sm text-center transition">Daftar sekarang</a>
       <a href="#lowongan" class="px-7 py-3.5 rounded-xl border-2 border-white/30 hover:border-white text-white font-bold text-sm text-center transition">Lihat lowongan</a>
     </div>
   </div>
@@ -217,7 +217,7 @@ boxShadow:{soft:'0 10px 30px -5px rgba(16,63,54,.07)',card:'0 4px 20px -2px rgba
 </main>
 
 <!-- FOOTER -->
-<footer class="bg-samben-tint border-t border-gray-200/80 pt-12 pb-8">
+<footer class="bg-samben-tint border-t border-gray-200/80 pt-10 pb-6">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
   <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-gray-200/80">
     <div class="space-y-3">
@@ -229,12 +229,12 @@ boxShadow:{soft:'0 10px 30px -5px rgba(16,63,54,.07)',card:'0 4px 20px -2px rgba
       <h3 class="text-sm font-extrabold text-samben-green">Pencari kerja</h3>
       <a href="#lowongan" class="block hover:text-samben-tealDark">Cari lowongan terdekat</a>
       <a href="#kategori" class="block hover:text-samben-tealDark">Kategori usaha</a>
-      <a href="/register?role=pencari" class="block hover:text-samben-tealDark">Buat profil dan CV singkat</a>
+      <a href="{{ route('register', ['role' => 'pencari']) }}" class="block hover:text-samben-tealDark">Buat profil dan CV singkat</a>
     </div>
     <div class="space-y-3 text-sm text-samben-green/75">
       <h3 class="text-sm font-extrabold text-samben-green">Pemilik usaha</h3>
-      <a href="/register?role=pemilik" class="block hover:text-samben-tealDark">Pasang lowongan gratis</a>
-      <a href="/login?role=pemilik" class="block hover:text-samben-tealDark">Kelola pelamar</a>
+      <a href="{{ route('register', ['role' => 'pemilik']) }}" class="block hover:text-samben-tealDark">Pasang lowongan gratis</a>
+      <a href="{{ route('login') }}" class="block hover:text-samben-tealDark">Kelola pelamar</a>
       <a href="#faq" class="block hover:text-samben-tealDark">Tips anti-penipuan</a>
     </div>
   </div>
@@ -259,7 +259,7 @@ boxShadow:{soft:'0 10px 30px -5px rgba(16,63,54,.07)',card:'0 4px 20px -2px rgba
       <div><h4 class="text-sm font-extrabold mb-1">Deskripsi pekerjaan</h4><p id="mDesc" class="text-sm text-samben-green/80 leading-relaxed"></p><p id="mAddr" class="text-xs font-semibold text-samben-tealDark mt-2"></p></div>
       <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-gray-100">
         <button type="button" onclick="reportJob()" class="text-xs font-bold text-samben-green/60 hover:text-samben-orangeHover text-left">Laporkan lowongan mencurigakan</button>
-        <a id="mApply" href="/login?role=pencari" class="px-6 py-3 rounded-xl text-sm font-extrabold text-white bg-samben-green hover:bg-samben-greenHover text-center transition">Masuk untuk melamar</a>
+        <a id="mApply" href="{{ route('login') }}" class="px-6 py-3 rounded-xl text-sm font-extrabold text-white bg-samben-green hover:bg-samben-greenHover text-center transition">Masuk untuk melamar</a>
       </div>
     </div>
   </div>
@@ -269,7 +269,7 @@ boxShadow:{soft:'0 10px 30px -5px rgba(16,63,54,.07)',card:'0 4px 20px -2px rgba
 
 <script>
 // ---------- Data contoh (ganti dengan data dari controller/DB) ----------
-const JOBS=[
+const DEMO_JOBS=[
 {id:1,title:"Barista dan Crew Kedai Kopi",biz:"Kopi Jaya Sigura-Gura",cat:"Kuliner & Kafe",lat:-7.9410,lng:112.6210,type:"Bulanan",sal:"Rp 2.100.000/bulan",exp:6,addr:"Jl. Sigura-Gura No. 24, Lowokwaru",views:68,ago:"1 hari lalu",desc:"Meracik kopi susu, melayani pelanggan dengan ramah, dan menjaga kebersihan area bar dan kasir. Ada pelatihan dasar barista untuk pemula."},
 {id:2,title:"Kasir dan Pramuniaga Toko",biz:"Toko Sembako Berkah Dinoyo",cat:"Toko & Ritel",lat:-7.9545,lng:112.6093,type:"Harian",sal:"Rp 85.000/hari",exp:4,addr:"Jl. MT. Haryono Gg. VIII, Dinoyo",views:54,ago:"2 hari lalu",desc:"Melayani pembayaran tunai dan QRIS, menata stok di rak, dan membantu pelanggan. Tidak wajib ijazah tinggi, yang penting jujur dan teliti."},
 {id:3,title:"Kurir Pengantar Lokal",biz:"Ayam Geprek Merjosari",cat:"Kurir & Logistik",lat:-7.9348,lng:112.6082,type:"Harian",sal:"Rp 90.000/hari",exp:3,addr:"Jl. Joyo Utomo No. 11, Merjosari",views:81,ago:"Hari ini",desc:"Mengantar pesanan makanan di area Lowokwaru dan sekitarnya tepat waktu. Wajib punya SIM C aktif dan mengenal area Malang."},
@@ -277,12 +277,13 @@ const JOBS=[
 {id:5,title:"Asisten Dapur dan Persiapan",biz:"Warung Makan Bu Tini",cat:"Kuliner & Kafe",lat:-7.9280,lng:112.6335,type:"Harian",sal:"Rp 80.000/hari",exp:5,addr:"Jl. Kerto Pamuji No. 18, Ketawanggede",views:47,ago:"2 hari lalu",desc:"Menyiapkan bahan masakan pagi hari, menggoreng lauk, menyiapkan porsi pesanan, dan menjaga kebersihan dapur. Jam kerja 06.30 sampai 14.30."},
 {id:6,title:"Penjaga Stand Minuman",biz:"Teh Nusantara Soekarno Hatta",cat:"Toko & Ritel",lat:-7.9200,lng:112.5960,type:"Bulanan",sal:"Rp 1.850.000/bulan",exp:12,addr:"Jl. Soekarno Hatta Indah No. 3, Mojolangu",views:62,ago:"4 hari lalu",desc:"Menyiapkan es teh dan minuman segar di booth, melayani pembeli, dan mencatat stok cup serta bahan baku."}
 ];
-const CATS=[
+const CAT_DEMO=[
 {n:"Kuliner & Kafe",d:"Warung makan, kedai kopi, katering",bg:"bg-samben-orangeBg"},
 {n:"Toko & Ritel",d:"Kasir, pramuniaga, penjaga toko",bg:"bg-samben-tealBg"},
 {n:"Kurir & Logistik",d:"Pengantar lokal, driver, gudang",bg:"bg-samben-tint"},
 {n:"Jasa & Operasional",d:"Laundry, barbershop, bengkel",bg:"bg-samben-orangeBg"}
 ];
+const DB_JOBS=@json($jobs),DB_CATS=@json($categories),USE_DB=DB_JOBS.length>0,JOBS=USE_DB?DB_JOBS:DEMO_JOBS,CATS=USE_DB?DB_CATS:CAT_DEMO;
 const FAQ=[
 ["Bagaimana cara melamar lowongan di Samben?","Daftar sebagai pencari kerja dengan nomor WhatsApp aktif, lengkapi profil singkat, pilih lowongan terdekat, lalu tekan tombol Lamar. Status lamaran bisa dipantau di menu Lamaran Saya."],
 ["Bagaimana cara pemilik usaha memasang lowongan?","Daftar sebagai pemilik usaha, lengkapi profil usaha (nama, kategori, alamat, titik peta, foto), lalu isi posisi, tipe gaji harian atau bulanan, dan masa tayang. Lowongan langsung muncul bagi pencari kerja sekitar."],
@@ -313,6 +314,7 @@ function renderPills(){
  $("pills").innerHTML=P.map(p=>`<button type="button" data-p="${p[0]}" class="px-4 py-2 rounded-xl text-sm font-bold border ${S.pill===p[0]?"bg-samben-green text-white border-samben-green":"bg-samben-tint border-gray-200 hover:bg-samben-tealBg"}">${p[1]}</button>`).join("");
  document.querySelectorAll("#pills button").forEach(b=>b.onclick=()=>{S.pill=b.dataset.p;renderPills();renderJobs();});
 }
+const BADGE=`<span class="mt-1.5 inline-flex items-center gap-1 rounded-full bg-samben-tealBg px-2 py-0.5 text-[11px] font-extrabold text-samben-tealDark"><svg class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 010 1.4l-7.5 7.5a1 1 0 01-1.4 0L3.3 9.7a1 1 0 111.4-1.4l3.8 3.8 6.8-6.8a1 1 0 011.4 0z" clip-rule="evenodd"/></svg>Profil lengkap</span>`;
 function renderJobs(){
  const q=S.kw.trim().toLowerCase(),max=parseFloat(S.radius);
  const list=JOBS.filter(j=>j.km<=max&&(S.cat==="all"||j.cat===S.cat)&&(!q||(j.title+" "+j.biz+" "+j.cat).toLowerCase().includes(q))
@@ -323,9 +325,9 @@ function renderJobs(){
  $("emptyState").classList.toggle("hidden",list.length>0);
  $("jobGrid").innerHTML=list.map(j=>{const ini=j.biz.split(" ").slice(0,2).map(w=>w[0]).join("").toUpperCase();
  return `<article class="bg-white rounded-2xl p-6 border border-gray-200/90 hover:border-samben-teal shadow-card hover:shadow-soft transition flex flex-col justify-between gap-5">
- <div><div class="flex items-start justify-between gap-4"><div class="flex items-start gap-3.5">
+ <div>${j.foto?`<img src="${esc(j.foto)}" alt="Foto ${esc(j.biz)}" loading="lazy" onerror="this.remove()" class="mb-4 h-36 w-full rounded-xl object-cover">`:""}<div class="flex items-start justify-between gap-4"><div class="flex items-start gap-3.5">
  <div class="w-12 h-12 rounded-2xl bg-samben-green text-white font-extrabold text-sm flex items-center justify-center shrink-0">${ini}</div>
- <div><h3 class="text-lg font-extrabold leading-snug">${esc(j.title)}</h3><p class="text-sm font-semibold text-samben-green/70 mt-0.5">${esc(j.biz)}</p></div></div>
+ <div><h3 class="text-lg font-extrabold leading-snug">${esc(j.title)}</h3><p class="text-sm font-semibold text-samben-green/70 mt-0.5">${esc(j.biz)}</p>${j.lengkap?BADGE:""}</div></div>
  <span class="px-3 py-1.5 rounded-full bg-samben-tealBg text-samben-tealDark text-xs font-extrabold shrink-0">${fmt(j.km)} km</span></div>
  <div class="mt-4 flex flex-wrap gap-2.5"><span class="px-3 py-1.5 rounded-xl border text-xs font-extrabold ${j.type==="Harian"?"bg-samben-orangeBg border-samben-orange/30":"bg-samben-tint border-gray-200"}">Gaji ${j.type.toLowerCase()}: ${esc(j.sal)}</span>
  <span class="px-3 py-1.5 rounded-xl bg-gray-50 text-samben-green/65 text-xs font-semibold">Tayang ${j.exp} hari lagi</span></div></div>
@@ -352,7 +354,7 @@ function detectLocation(){
 function openModal(id){const j=JOBS.find(x=>x.id===id);if(!j)return;S.sel=id;
  $("mCat").textContent=j.cat;$("mTitle").textContent=j.title;$("mBiz").textContent=j.biz;$("mSal").textContent=j.sal;$("mDist").textContent=fmt(j.km)+" km";
  $("mStat").textContent="Dilihat "+j.views+"x, "+j.ago;$("mDesc").textContent=j.desc;$("mAddr").textContent=j.addr;
- $("mApply").href="/login?role=pencari&job="+j.id;
+ $("mApply").href="{{ route('login') }}?role=pencari&job="+j.id;
  $("jobModal").classList.remove("hidden");$("jobModal").classList.add("flex");}
 function closeModal(){$("jobModal").classList.add("hidden");$("jobModal").classList.remove("flex");}
 function reportJob(){closeModal();toast("Terima kasih. Laporan dicatat untuk ditinjau tim SAMBEN.","o");}

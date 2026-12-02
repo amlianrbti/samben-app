@@ -1,20 +1,11 @@
 <?php
 
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\AuthController;
 
-Route::view('/', 'home')->name('home');
-
-// Route::get('/dashboard', function () {
-//     return view('dashboard');
-// })->middleware(['auth', 'verified'])->name('dashboard');
-
-Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-});
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::middleware('guest')->group(function () {
     Route::get('/daftar', [AuthController::class, 'showRegister'])->name('register');
@@ -26,12 +17,17 @@ Route::middleware('guest')->group(function () {
 
 Route::post('/keluar', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
-Route::middleware(['auth', 'role:pencari'])->prefix('pencari')->name('pencari.')->group(function () {
-    Route::get('/feed', /* ... */)->name('feed');
-});
+Route::middleware('auth')->prefix('profil')->name('profile.')->group(function () {
+    Route::get('/', [ProfileController::class, 'edit'])->name('edit');
+    Route::patch('/', [ProfileController::class, 'update'])->name('update');
+    Route::put('/kata-sandi', [ProfileController::class, 'updatePassword'])->name('password');
+    Route::delete('/', [ProfileController::class, 'destroy'])->name('destroy');
 
-Route::middleware(['auth', 'role:pemilik'])->prefix('pemilik')->name('pemilik.')->group(function () {
-    Route::get('/dashboard', /* ... */)->name('dashboard');
+    Route::middleware('role:pemilik')->patch('/usaha/{business?}', [ProfileController::class, 'saveBusiness'])->name('business');
+    Route::middleware('role:pencari')->group(function () {
+        Route::post('/riwayat', [ProfileController::class, 'storeHistory'])->name('history.store');
+        Route::delete('/riwayat/{history}', [ProfileController::class, 'destroyHistory'])->name('history.destroy');
+    });
 });
 
 Route::middleware(['auth', 'role:pencari'])->prefix('pencari')->name('pencari.')->group(function () {
@@ -41,4 +37,3 @@ Route::middleware(['auth', 'role:pencari'])->prefix('pencari')->name('pencari.')
 Route::middleware(['auth', 'role:pemilik'])->prefix('pemilik')->name('pemilik.')->group(function () {
     Route::get('/dashboard', fn () => 'Dashboard pemilik usaha')->name('dashboard');
 });
-require __DIR__.'/auth.php';
