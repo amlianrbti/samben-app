@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\Faq;
 use App\Models\JobPost;
 use Illuminate\View\View;
 
@@ -34,6 +35,7 @@ class HomeController extends Controller
                     'views'   => $p->views,
                     'ago'     => $p->created_at->locale('id')->diffForHumans(),
                     'desc'    => $p->deskripsi,
+                    'urgent'  => (bool) $p->is_urgent,
                     'foto'    => $b->foto_toko ? asset('storage/'.$b->foto_toko) : null,
                     // profil lengkap = ada foto toko, alamat, dan titik lokasi
                     'lengkap' => (bool) ($b->foto_toko && $b->alamat && $b->latitude && $b->longitude),
@@ -47,6 +49,8 @@ class HomeController extends Controller
             'bg' => $bg[$i % 3],
         ]);
 
-        return view('home', compact('jobs', 'categories'));
+        $faqs = Faq::orderBy('id')->get(['pertanyaan', 'jawaban'])->map(fn ($f) => [$f->pertanyaan, $f->jawaban])->values();
+
+        return view('home', compact('jobs', 'categories', 'faqs'));
     }
 }

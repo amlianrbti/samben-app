@@ -40,8 +40,8 @@
             @enderror
         </fieldset>
 
-        <x-auth.field name="name" label="Nama Lengkap"
-            placeholder="Masukkan nama lengkap" autocomplete="name" />
+        <x-auth.field name="nama" label="Nama Lengkap"
+            placeholder="Masukkan nama lengkap" autocomplete="nama" />
 
         <x-auth.field name="no_wa" label="Nomor WhatsApp" type="tel"
             placeholder="Contoh: 0812 3456 7890" autocomplete="tel" inputmode="numeric"

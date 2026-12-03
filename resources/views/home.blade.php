@@ -284,12 +284,13 @@ const CAT_DEMO=[
 {n:"Jasa & Operasional",d:"Laundry, barbershop, bengkel",bg:"bg-samben-orangeBg"}
 ];
 const DB_JOBS=@json($jobs),DB_CATS=@json($categories),USE_DB=DB_JOBS.length>0,JOBS=USE_DB?DB_JOBS:DEMO_JOBS,CATS=USE_DB?DB_CATS:CAT_DEMO;
-const FAQ=[
+const FAQ_DEMO=[
 ["Bagaimana cara melamar lowongan di Samben?","Daftar sebagai pencari kerja dengan nomor WhatsApp aktif, lengkapi profil singkat, pilih lowongan terdekat, lalu tekan tombol Lamar. Status lamaran bisa dipantau di menu Lamaran Saya."],
 ["Bagaimana cara pemilik usaha memasang lowongan?","Daftar sebagai pemilik usaha, lengkapi profil usaha (nama, kategori, alamat, titik peta, foto), lalu isi posisi, tipe gaji harian atau bulanan, dan masa tayang. Lowongan langsung muncul bagi pencari kerja sekitar."],
 ["Apakah nomor WhatsApp pemilik usaha aman?","Nomor tidak ditampilkan di halaman lowongan. Lewat WA Direct Bridge, pemilik usaha sendiri yang memilih pelamar mana yang dihubungi untuk wawancara."],
 ["Tips menghindari penipuan lowongan","Jangan transfer uang untuk administrasi, seragam, atau pelatihan. Cek alamat dan lokasi usaha sebelum wawancara, wawancara di tempat usaha atau tempat ramai, dan laporkan lowongan yang mencurigakan."]
 ];
+const DB_FAQ=@json($faqs),FAQ=DB_FAQ.length?DB_FAQ:FAQ_DEMO;
 const S={kw:"",radius:"5",cat:"all",pill:"all",origin:{lat:-7.9460,lng:112.6160},loc:"Lowokwaru, Malang",sel:null};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -330,14 +331,15 @@ function renderJobs(){
  <div><h3 class="text-lg font-extrabold leading-snug">${esc(j.title)}</h3><p class="text-sm font-semibold text-samben-green/70 mt-0.5">${esc(j.biz)}</p>${j.lengkap?BADGE:""}</div></div>
  <span class="px-3 py-1.5 rounded-full bg-samben-tealBg text-samben-tealDark text-xs font-extrabold shrink-0">${fmt(j.km)} km</span></div>
  <div class="mt-4 flex flex-wrap gap-2.5"><span class="px-3 py-1.5 rounded-xl border text-xs font-extrabold ${j.type==="Harian"?"bg-samben-orangeBg border-samben-orange/30":"bg-samben-tint border-gray-200"}">Gaji ${j.type.toLowerCase()}: ${esc(j.sal)}</span>
+ ${j.urgent?'<span class="px-3 py-1.5 rounded-xl bg-red-50 text-red-700 border border-red-200 text-xs font-extrabold">Butuh cepat</span>':""}
  <span class="px-3 py-1.5 rounded-xl bg-gray-50 text-samben-green/65 text-xs font-semibold">Tayang ${j.exp} hari lagi</span></div></div>
  <div class="pt-4 border-t border-gray-100 flex items-center justify-between gap-3"><span class="text-xs text-samben-green/60 truncate">${esc(j.addr)}</span>
  <button type="button" onclick="openModal(${j.id})" class="px-4 py-2.5 rounded-xl text-sm font-extrabold bg-samben-green hover:bg-samben-greenHover text-white shrink-0">Detail dan lamar</button></div></article>`}).join("");
 }
 function renderFaq(){
  $("faqList").innerHTML=FAQ.map((f,i)=>`<div class="rounded-2xl border border-gray-200 overflow-hidden">
- <button type="button" aria-expanded="${i===0}" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold hover:bg-samben-tint/60"><span>${f[0]}</span><span class="text-samben-tealDark text-xl leading-none">${i===0?"−":"+"}</span></button>
- <div class="${i===0?"":"hidden"} px-6 pb-5 pt-3 border-t border-gray-100 text-sm text-samben-green/75 leading-relaxed">${f[1]}</div></div>`).join("");
+ <button type="button" aria-expanded="${i===0}" onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold hover:bg-samben-tint/60"><span>${esc(f[0])}</span><span class="text-samben-tealDark text-xl leading-none">${i===0?"−":"+"}</span></button>
+ <div class="${i===0?"":"hidden"} px-6 pb-5 pt-3 border-t border-gray-100 text-sm text-samben-green/75 leading-relaxed">${esc(f[1])}</div></div>`).join("");
 }
 function toggleFaq(b){const open=b.getAttribute("aria-expanded")==="true";b.setAttribute("aria-expanded",String(!open));b.nextElementSibling.classList.toggle("hidden");b.lastElementChild.textContent=open?"+":"−";}
 
@@ -354,10 +356,10 @@ function detectLocation(){
 function openModal(id){const j=JOBS.find(x=>x.id===id);if(!j)return;S.sel=id;
  $("mCat").textContent=j.cat;$("mTitle").textContent=j.title;$("mBiz").textContent=j.biz;$("mSal").textContent=j.sal;$("mDist").textContent=fmt(j.km)+" km";
  $("mStat").textContent="Dilihat "+j.views+"x, "+j.ago;$("mDesc").textContent=j.desc;$("mAddr").textContent=j.addr;
- $("mApply").href="{{ route('login') }}?role=pencari&job="+j.id;
+ $("mApply").href=USE_DB?"{{ url('/lowongan') }}/"+j.id:"{{ route('login') }}?role=pencari&job="+j.id;$("mApply").textContent=USE_DB?"Lihat detail dan lamar":"Masuk untuk melamar";
  $("jobModal").classList.remove("hidden");$("jobModal").classList.add("flex");}
 function closeModal(){$("jobModal").classList.add("hidden");$("jobModal").classList.remove("flex");}
-function reportJob(){closeModal();toast("Terima kasih. Laporan dicatat untuk ditinjau tim SAMBEN.","o");}
+function reportJob(){if(USE_DB&&S.sel){location.href="{{ url('/lowongan') }}/"+S.sel+"#lapor";return;}closeModal();toast("Terima kasih. Laporan dicatat untuk ditinjau tim SAMBEN.","o");}
 function toggleMenu(){const d=$("menuDrawer"),h=d.classList.toggle("hidden");$("menuBtn").setAttribute("aria-expanded",String(!h));}
 function toast(m,v){const t=document.createElement("div");
  t.className="pointer-events-auto bg-samben-green text-white px-4 py-3.5 rounded-2xl shadow-float flex items-center gap-3 text-sm font-semibold transition duration-300 translate-y-2 opacity-0";

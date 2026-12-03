@@ -22,7 +22,7 @@ class AuthController extends Controller
         $data = $request->validated();
 
         $user = User::create([
-            'nama'     => $data['name'],
+            'nama'     => $data['nama'],
             'no_wa'    => $data['no_wa'],
             'password' => $data['password'],
             'role'     => $data['role'],      // sudah lolos in:pencari,pemilik
@@ -62,6 +62,12 @@ class AuthController extends Controller
 
     private function redirectByRole(User $user)
     {
-        return redirect()->route($user->role === 'pemilik' ? 'pemilik.dashboard' : 'pencari.feed');
+        if ($user->role === 'pemilik') {
+            session()->forget('url.intended');
+
+            return redirect()->route('pemilik.dashboard');
+        }
+
+        return redirect()->intended(route('pencari.feed'));
     }
 }

@@ -19,6 +19,14 @@ class JobPost extends Model
         'expires_at',
     ];
 
+    protected function casts(): array
+    {
+        return [
+            'expires_at' => 'datetime',
+            'is_urgent'  => 'boolean',
+        ];
+    }
+
     public function business()     
     { 
         return $this->belongsTo(Business::class); 

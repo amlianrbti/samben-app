@@ -1,11 +1,17 @@
 <?php
 
+use App\Http\Controllers\ApplicantController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\HelpController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\JobController;
+use App\Http\Controllers\OwnerJobController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/lowongan/{job}', [JobController::class, 'show'])->name('jobs.show');
+Route::get('/bantuan', [HelpController::class, 'index'])->name('help');
 
 Route::middleware('guest')->group(function () {
     Route::get('/daftar', [AuthController::class, 'showRegister'])->name('register');
@@ -30,10 +36,21 @@ Route::middleware('auth')->prefix('profil')->name('profile.')->group(function ()
     });
 });
 
+Route::post('/lowongan/{job}/lamar', [JobController::class, 'apply'])->middleware(['auth', 'role:pencari'])->name('jobs.apply');
+Route::post('/lowongan/{job}/lapor', [JobController::class, 'report'])->middleware(['auth', 'role:pencari'])->name('jobs.report');
+
 Route::middleware(['auth', 'role:pencari'])->prefix('pencari')->name('pencari.')->group(function () {
-    Route::get('/feed', fn () => 'Halaman feed pencari kerja')->name('feed');
+    Route::get('/feed', fn () => redirect()->route('home'))->name('feed');
+    Route::get('/lamaran', [JobController::class, 'mine'])->name('applications');
 });
 
 Route::middleware(['auth', 'role:pemilik'])->prefix('pemilik')->name('pemilik.')->group(function () {
-    Route::get('/dashboard', fn () => 'Dashboard pemilik usaha')->name('dashboard');
+    Route::get('/dashboard', [OwnerJobController::class, 'index'])->name('dashboard');
+    Route::get('/lowongan/baru', [OwnerJobController::class, 'create'])->name('jobs.create');
+    Route::post('/lowongan', [OwnerJobController::class, 'store'])->name('jobs.store');
+    Route::patch('/lowongan/{job}/terisi', [OwnerJobController::class, 'markFilled'])->name('jobs.filled');
+    Route::patch('/lowongan/{job}/perpanjang', [OwnerJobController::class, 'extend'])->name('jobs.extend');
+    Route::get('/lowongan/{job}/pelamar', [ApplicantController::class, 'index'])->name('applicants');
+    Route::patch('/lamaran/{application}', [ApplicantController::class, 'update'])->name('applications.update');
+    Route::get('/lamaran/{application}/wa', [ApplicantController::class, 'whatsapp'])->name('applications.wa');
 });
