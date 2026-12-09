@@ -11,7 +11,6 @@
   ];
 @endphp
 <div class="max-w-3xl mx-auto">
-  <a href="{{ route('pemilik.dashboard') }}" class="text-sm font-bold text-samben-tealDark hover:underline">&larr; Kembali ke dashboard</a>
   <h1 class="mt-3 text-2xl font-extrabold">Pelamar: {{ $job->judul }}</h1>
   <p class="text-sm text-samben-green/70 mt-1">{{ $job->business->nama_usaha }} &middot; {{ $apps->count() }} pelamar</p>
 

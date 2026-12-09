@@ -22,38 +22,9 @@ boxShadow:{soft:'0 10px 30px -5px rgba(16,63,54,.07)',card:'0 4px 20px -2px rgba
 <svg width="0" height="0" class="absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 40 40">
 <path d="M6 36 L7 19 L19 6 L19 14 L13 21 L13 36Z" fill="#F28A45"/><path d="M21 6 L34 19 L35 36 L28 36 L28 21 L21 14Z" fill="#103F36"/><rect x="17" y="26" width="5" height="6" rx="2" fill="#103F36"/></symbol></svg>
 
+
 <!-- NAVBAR -->
-<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100">
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
-  <a href="#" class="flex items-center gap-3" aria-label="Beranda SAMBEN">
-    <img src="{{ asset('images/sambenLogo.png') }}" alt="Logo SAMBEN" class="w-10 h-10 object-contain">
-    <span class="text-2xl font-extrabold tracking-tight">SAMBEN</span>
-  </a>
-  <nav class="hidden lg:flex items-center gap-8 text-[15px] font-semibold text-samben-green/80" aria-label="Menu utama">
-    <a href="#lowongan" class="hover:text-samben-tealDark py-2">Cari Lowongan</a>
-    <a href="#kategori" class="hover:text-samben-tealDark py-2">Kategori Usaha</a>
-    <a href="#keunggulan" class="hover:text-samben-tealDark py-2">Keunggulan</a>
-    <a href="#faq" class="hover:text-samben-tealDark py-2">Bantuan (FAQ)</a>
-  </nav>
-  <div class="hidden sm:flex items-center gap-3">
-    <a href="{{ route('login') }}" class="px-5 py-2.5 rounded-xl text-sm font-bold border border-samben-green/20 hover:border-samben-green hover:bg-samben-tint transition">Masuk</a>
-    <a href="{{ route('register', ['role' => 'pencari']) }}" class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-samben-green hover:bg-samben-greenHover transition">Daftar</a>
-  </div>
-  <button type="button" id="menuBtn" onclick="toggleMenu()" class="lg:hidden p-2.5 rounded-xl border border-gray-200 hover:bg-samben-tint" aria-label="Buka menu" aria-expanded="false">
-    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-  </button>
-</div>
-<div id="menuDrawer" class="hidden lg:hidden bg-white border-t border-gray-100 px-4 pt-3 pb-6 space-y-2 shadow-lg">
-  <a href="#lowongan" onclick="toggleMenu()" class="block px-4 py-3 rounded-xl font-semibold hover:bg-samben-tint">Cari Lowongan</a>
-  <a href="#kategori" onclick="toggleMenu()" class="block px-4 py-3 rounded-xl font-semibold hover:bg-samben-tint">Kategori Usaha</a>
-  <a href="#keunggulan" onclick="toggleMenu()" class="block px-4 py-3 rounded-xl font-semibold hover:bg-samben-tint">Keunggulan</a>
-  <a href="#faq" onclick="toggleMenu()" class="block px-4 py-3 rounded-xl font-semibold hover:bg-samben-tint">Bantuan (FAQ)</a>
-  <div class="pt-3 border-t border-gray-100 grid grid-cols-2 gap-3">
-    <a href="{{ route('login') }}" class="py-3 rounded-xl text-sm font-bold text-center border border-samben-green/20">Masuk</a>
-    <a href="{{ route('register', ['role' => 'pemilik']) }}" class="py-3 rounded-xl text-sm font-bold text-center text-white bg-samben-green">+ Pasang Lowongan</a>
-  </div>
-</div>
-</header>
+<x-navbar />
 
 <main>
 <!-- HERO -->
@@ -238,7 +209,7 @@ boxShadow:{soft:'0 10px 30px -5px rgba(16,63,54,.07)',card:'0 4px 20px -2px rgba
       <a href="#faq" class="block hover:text-samben-tealDark">Tips anti-penipuan</a>
     </div>
   </div>
-  <p class="pt-8 text-xs font-semibold text-samben-green/65">© 2026 SAMBEN. Mendukung ekonomi lokal Indonesia.</p>
+  <x-footer />
 </div>
 </footer>
 

@@ -109,7 +109,7 @@
                 <span class="text-sm font-bold">Lokasi toko di peta</span>
                 <button type="button" class="js-locate text-sm font-bold text-samben-tealDark hover:underline">Gunakan lokasiku</button>
               </div>
-              <div class="js-map h-64 rounded-xl border border-gray-200 overflow-hidden" data-lat="{{ $o('latitude') }}" data-lng="{{ $o('longitude') }}" role="application" aria-label="Peta untuk memilih lokasi toko"></div>
+              <div class="js-map relative z-0 isolate h-64 rounded-xl border border-gray-200 overflow-hidden" data-lat="{{ $o('latitude') }}" data-lng="{{ $o('longitude') }}" role="application" aria-label="Peta untuk memilih lokasi toko"></div>
               <p class="mt-1 text-xs text-samben-green/65">Klik peta atau geser pin ke lokasi tokomu. Titik ini dipakai untuk menghitung jarak pelamar.</p>
             </div>
             <div><label class="{{ $lb }}">Latitude</label><input name="latitude" value="{{ $o('latitude') }}" required inputmode="decimal" placeholder="-7.9525" class="{{ $in }}"></div>

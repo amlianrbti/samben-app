@@ -61,13 +61,17 @@ class AuthController extends Controller
     }
 
     private function redirectByRole(User $user)
-    {
+{
+        // Jika pengguna adalah pemilik usaha
         if ($user->role === 'pemilik') {
             session()->forget('url.intended');
 
             return redirect()->route('pemilik.dashboard');
         }
 
-        return redirect()->intended(route('pencari.feed'));
+        // Jika pengguna adalah pencari kerja
+        session()->forget('url.intended');
+
+        return redirect()->route('pencari.dashboard');
     }
 }

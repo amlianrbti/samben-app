@@ -10,11 +10,14 @@ export default {
     ],
 
     theme: {
-        extend: {
-            fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
-            },
-        },
+            theme: {
+            extend: {
+                fontFamily: {
+                    sans: ['Inter', 'sans-serif'],
+                    heading: ['Plus Jakarta Sans', 'sans-serif']
+                }
+            }
+        }
     },
 
     plugins: [forms],

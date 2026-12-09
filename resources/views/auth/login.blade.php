@@ -35,4 +35,5 @@
     <p class="auth__switch">
         Belum punya akun? <a class="link" href="{{ route('register') }}">Daftar sekarang</a>
     </p>
+
 @endsection

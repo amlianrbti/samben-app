@@ -8,8 +8,6 @@
   $user = auth()->user();
 @endphp
 <div class="max-w-3xl mx-auto">
-  <a href="{{ route('home') }}" class="text-sm font-bold text-samben-tealDark hover:underline">&larr; Kembali ke lowongan</a>
-
   @if (session('status'))
     <div role="status" class="mt-4 rounded-xl border border-samben-teal/30 bg-samben-tealBg px-4 py-3 text-sm font-semibold text-samben-tealDark">{{ session('status') }}</div>
   @endif

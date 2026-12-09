@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ApplicantController;
+use App\Http\Controllers\ApplicantDashboardController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HelpController;
 use App\Http\Controllers\HomeController;
@@ -39,10 +40,24 @@ Route::middleware('auth')->prefix('profil')->name('profile.')->group(function ()
 Route::post('/lowongan/{job}/lamar', [JobController::class, 'apply'])->middleware(['auth', 'role:pencari'])->name('jobs.apply');
 Route::post('/lowongan/{job}/lapor', [JobController::class, 'report'])->middleware(['auth', 'role:pencari'])->name('jobs.report');
 
-Route::middleware(['auth', 'role:pencari'])->prefix('pencari')->name('pencari.')->group(function () {
-    Route::get('/feed', fn () => redirect()->route('home'))->name('feed');
-    Route::get('/lamaran', [JobController::class, 'mine'])->name('applications');
-});
+Route::middleware(['auth', 'role:pencari'])
+    ->prefix('pencari')
+    ->name('pencari.')
+    ->group(function () {
+
+        // Dashboard khusus pencari kerja
+        Route::get('/dashboard', [ApplicantDashboardController::class, 'index'])
+            ->name('dashboard');
+
+        // Feed lama diarahkan ke dashboard pencari
+        Route::get('/feed', function () {
+            return redirect()->route('pencari.dashboard');
+        })->name('feed');
+
+        // Daftar lamaran
+        Route::get('/lamaran', [JobController::class, 'mine'])
+            ->name('applications');
+    });
 
 Route::middleware(['auth', 'role:pemilik'])->prefix('pemilik')->name('pemilik.')->group(function () {
     Route::get('/dashboard', [OwnerJobController::class, 'index'])->name('dashboard');

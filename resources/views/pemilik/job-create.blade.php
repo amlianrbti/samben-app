@@ -6,7 +6,6 @@
   $lb  = 'block text-sm font-bold mb-1.5';
 @endphp
 <div class="max-w-2xl mx-auto">
-  <a href="{{ route('pemilik.dashboard') }}" class="text-sm font-bold text-samben-tealDark hover:underline">&larr; Kembali ke dashboard</a>
   <h1 class="text-2xl font-extrabold mt-3">Pasang lowongan</h1>
   <p class="text-sm text-samben-green/70 mt-1">Isi singkat saja. Lowongan langsung tampil di beranda dan diurutkan dari jarak terdekat pelamar.</p>
 

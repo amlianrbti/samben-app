@@ -1,0 +1,1 @@
+<p class="pt-8 text-xs font-semibold text-samben-green/65">© 2026 SAMBEN - Amelia Nurbaeti</p>

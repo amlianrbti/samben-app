@@ -12,6 +12,13 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 
+/* Heading menggunakan Plus Jakarta Sans */
+.auth__logo,
+.auth__copy h2,
+.auth__title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
 /* ===== Layout dua kolom ===== */
 .auth{display:grid; grid-template-columns:45% 1fr; min-height:100vh}
 
