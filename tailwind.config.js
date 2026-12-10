@@ -9,16 +9,14 @@ export default {
         './resources/views/**/*.blade.php',
     ],
 
-    theme: {
-            theme: {
+        theme: {
             extend: {
                 fontFamily: {
                     sans: ['Inter', 'sans-serif'],
                     heading: ['Plus Jakarta Sans', 'sans-serif']
                 }
             }
-        }
-    },
+        },
 
     plugins: [forms],
 };
