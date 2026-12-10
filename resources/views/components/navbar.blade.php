@@ -42,7 +42,7 @@
                     Keunggulan
                 </a>
 
-                <a href="{{ route('help') }}"
+                <a href="{{ route('home') }}#faq"
                    class="px-3 py-2 rounded-lg hover:bg-samben-tint">
                     Bantuan (FAQ)
                 </a>
@@ -152,7 +152,7 @@
                         Keunggulan
                     </a>
 
-                    <a href="{{ route('help') }}"
+                    <a href="{{ route('home') }}#faq"
                        class="block px-4 py-3 rounded-xl hover:bg-samben-tint">
                         Bantuan (FAQ)
                     </a>
@@ -206,7 +206,7 @@
 
                     @endif
 
-                    <a href="{{ route('help') }}"
+                    <a href="{{ route('home') }}#faq"
                        class="block px-4 py-3 rounded-xl hover:bg-samben-tint">
                         Bantuan
                     </a>
