@@ -21,7 +21,7 @@
   {{-- RINGKASAN --}}
   <aside class="lg:col-span-4 lg:sticky lg:top-24 {{ $card }}">
     <div class="flex items-center gap-4">
-      <div class="w-16 h-16 rounded-2xl bg-samben-orange text-white grid place-items-center text-2xl font-extrabold" aria-hidden="true">{{ mb_strtoupper(mb_substr($user->nama, 0, 1)) }}</div>
+      <div class="w-16 h-16 rounded-2xl bg-samben-orange text-white grid place-items-center font-heading text-2xl font-extrabold" aria-hidden="true">{{ mb_strtoupper(mb_substr($user->nama, 0, 1)) }}</div>
       <div class="min-w-0">
         <h1 class="text-xl font-extrabold leading-tight break-words">{{ $user->nama }}</h1>
         <p class="text-sm font-semibold text-samben-tealDark">{{ $pemilik ? 'Pemilik usaha' : 'Pencari kerja' }}</p>
@@ -91,7 +91,7 @@
         @php $isNew = ! $b->exists; $bag = $errors->business; $mine = ! $b->exists || old('_biz') == $b->id; @endphp
         <section class="{{ $card }}" aria-labelledby="h-biz-{{ $b->id ?? 'baru' }}">
           @if ($isNew) <details @if($businesses->isEmpty() || ($bag->any() && old('_biz') === 'baru')) open @endif>
-            <summary class="cursor-pointer text-lg font-extrabold">{{ $businesses->isEmpty() ? 'Lengkapi profil usaha' : 'Tambah usaha lain' }}</summary>
+            <summary class="cursor-pointer font-heading text-lg font-extrabold">{{ $businesses->isEmpty() ? 'Lengkapi profil usaha' : 'Tambah usaha lain' }}</summary>
           @else <h2 id="h-biz-{{ $b->id }}" class="text-lg font-extrabold">{{ $b->nama_usaha }}</h2> @endif
           <form method="POST" action="{{ route('profile.business', $isNew ? [] : ['business' => $b->id]) }}" enctype="multipart/form-data" class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
             @csrf @method('PATCH')
@@ -183,7 +183,7 @@
     {{-- HAPUS AKUN --}}
     <section class="{{ $card }} border-red-100">
       <details @if($errors->userDeletion->any()) open @endif>
-        <summary class="cursor-pointer text-lg font-extrabold text-red-800">Hapus akun</summary>
+        <summary class="cursor-pointer font-heading text-lg font-extrabold text-red-800">Hapus akun</summary>
         <p class="mt-2 text-sm text-samben-green/70">Semua data profil{{ $pemilik ? ', usaha, dan lowongan' : ', pengalaman, dan lamaran' }} ikut terhapus dan tidak bisa dikembalikan.</p>
         <form method="POST" action="{{ route('profile.destroy') }}" class="mt-4 flex flex-col sm:flex-row gap-3 sm:items-end" onsubmit="return confirm('Yakin hapus akun?')">
           @csrf @method('DELETE')

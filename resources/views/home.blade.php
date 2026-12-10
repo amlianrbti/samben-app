@@ -8,13 +8,17 @@
 <meta name="description" content="Platform penghubung pemilik UMKM dan pencari kerja informal terdekat (radius 1–5 km). Lamar satu tombol, terhubung langsung via WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
-tailwind.config={theme:{extend:{fontFamily:{sans:['"Plus Jakarta Sans"','sans-serif']},
+tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','system-ui','sans-serif'],heading:['"Plus Jakarta Sans"','sans-serif']},
 colors:{samben:{green:'#103F36',greenHover:'#0B2E27',teal:'#168C87',tealDark:'#11726E',orange:'#F28A45',orangeHover:'#E07732',tint:'#F6F9F8',tealBg:'#EFF7F6',orangeBg:'#FFF8F3'}},
 boxShadow:{soft:'0 10px 30px -5px rgba(16,63,54,.07)',card:'0 4px 20px -2px rgba(16,63,54,.05)',float:'0 14px 34px -6px rgba(16,63,54,.14)'}}}};
 </script>
+<style>
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
+h1,h2,h3,h4,h5,h6,.font-heading{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
+</style>
 </head>
 <body class="font-sans text-samben-green bg-white antialiased overflow-x-hidden">
 
@@ -75,7 +79,7 @@ boxShadow:{soft:'0 10px 30px -5px rgba(16,63,54,.07)',card:'0 4px 20px -2px rgba
     <div class="w-full max-w-md rounded-3xl bg-white border border-gray-100 shadow-soft p-6 space-y-4">
       <div class="flex items-center gap-3">
         <span class="w-12 h-12 rounded-2xl bg-samben-orangeBg flex items-center justify-center"><svg class="w-8 h-8"><use href="#mark"/></svg></span>
-        <div><p class="text-sm font-extrabold">Ruang bertemu peluang</p><p class="text-xs text-samben-green/65">Dari warung sampai toko, semua dekat dari rumah</p></div>
+        <div><p class="font-heading text-sm font-extrabold">Ruang bertemu peluang</p><p class="text-xs text-samben-green/65">Dari warung sampai toko, semua dekat dari rumah</p></div>
       </div>
       <div class="rounded-2xl bg-samben-tealBg p-4 flex items-start gap-3">
         <span class="w-9 h-9 rounded-xl bg-white text-samben-tealDark flex items-center justify-center font-extrabold text-sm shrink-0">WA</span>
@@ -192,7 +196,7 @@ boxShadow:{soft:'0 10px 30px -5px rgba(16,63,54,.07)',card:'0 4px 20px -2px rgba
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
   <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-gray-200/80">
     <div class="space-y-3">
-      <a href="#" class="inline-flex items-center gap-3"><svg class="w-8 h-8"><use href="#mark"/></svg><span class="text-xl font-extrabold">SAMBEN</span></a>
+      <a href="#" class="inline-flex items-center gap-3"><svg class="w-8 h-8"><use href="#mark"/></svg><span class="font-heading text-xl font-extrabold">SAMBEN</span></a>
       <p class="text-sm font-bold text-samben-tealDark">Bertemu peluang. Tumbuh bersama.</p>
       <p class="text-sm text-samben-green/70 max-w-sm">Platform lowongan kerja informal berbasis jarak terdekat untuk menghubungkan UMKM dengan tenaga kerja lokal.</p>
     </div>
@@ -223,8 +227,8 @@ boxShadow:{soft:'0 10px 30px -5px rgba(16,63,54,.07)',card:'0 4px 20px -2px rgba
     <div class="p-6 sm:p-8 space-y-5">
       <div><h3 id="mTitle" class="text-2xl font-extrabold"></h3><p id="mBiz" class="text-sm font-semibold text-samben-tealDark mt-1"></p></div>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
-        <div class="p-3.5 rounded-2xl bg-samben-tint"><p class="text-[11px] font-bold text-samben-green/60">Gaji</p><p id="mSal" class="font-extrabold mt-0.5"></p></div>
-        <div class="p-3.5 rounded-2xl bg-samben-tealBg"><p class="text-[11px] font-bold text-samben-tealDark">Jarak</p><p id="mDist" class="font-extrabold mt-0.5"></p></div>
+        <div class="p-3.5 rounded-2xl bg-samben-tint"><p class="text-[11px] font-bold text-samben-green/60">Gaji</p><p id="mSal" class="font-heading font-extrabold mt-0.5"></p></div>
+        <div class="p-3.5 rounded-2xl bg-samben-tealBg"><p class="text-[11px] font-bold text-samben-tealDark">Jarak</p><p id="mDist" class="font-heading font-extrabold mt-0.5"></p></div>
         <div class="p-3.5 rounded-2xl bg-samben-tint"><p class="text-[11px] font-bold text-samben-green/60">Statistik</p><p id="mStat" class="font-bold mt-0.5"></p></div>
       </div>
       <div><h4 class="text-sm font-extrabold mb-1">Deskripsi pekerjaan</h4><p id="mDesc" class="text-sm text-samben-green/80 leading-relaxed"></p><p id="mAddr" class="text-xs font-semibold text-samben-tealDark mt-2"></p></div>

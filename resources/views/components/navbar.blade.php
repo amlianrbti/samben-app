@@ -16,7 +16,7 @@
                  alt="Logo SAMBEN"
                  class="w-9 h-9 object-contain">
 
-            <span class="text-xl font-extrabold tracking-tight">
+            <span class="font-heading text-xl font-extrabold tracking-tight">
                 SAMBEN
             </span>
         </a>

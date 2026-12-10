@@ -27,9 +27,9 @@
 
       <dl class="mt-6 grid grid-cols-2 gap-4 text-sm">
         <div class="rounded-xl bg-samben-tint p-4"><dt class="font-bold text-samben-green/70">Gaji {{ $harian ? 'harian' : 'bulanan' }}</dt>
-          <dd class="mt-1 text-lg font-extrabold">Rp {{ number_format($job->besaran_gaji, 0, ',', '.') }}<span class="text-sm font-semibold">/{{ $harian ? 'hari' : 'bulan' }}</span></dd></div>
+          <dd class="font-heading mt-1 text-lg font-extrabold">Rp {{ number_format($job->besaran_gaji, 0, ',', '.') }}<span class="text-sm font-semibold">/{{ $harian ? 'hari' : 'bulan' }}</span></dd></div>
         <div class="rounded-xl bg-samben-tint p-4"><dt class="font-bold text-samben-green/70">Tayang sampai</dt>
-          <dd class="mt-1 text-lg font-extrabold">{{ optional($job->expires_at)->translatedFormat('d M Y') ?? '-' }}</dd></div>
+          <dd class="font-heading mt-1 text-lg font-extrabold">{{ optional($job->expires_at)->translatedFormat('d M Y') ?? '-' }}</dd></div>
         <div class="col-span-2 rounded-xl bg-samben-tint p-4"><dt class="font-bold text-samben-green/70">Lokasi</dt>
           <dd class="mt-1 font-semibold">{{ $b->alamat }}</dd></div>
       </dl>

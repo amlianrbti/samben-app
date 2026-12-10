@@ -50,7 +50,7 @@
                         {{ $label }}
                     </p>
 
-                    <p class="mt-2 text-2xl sm:text-3xl font-extrabold">
+                    <p class="font-heading mt-2 text-2xl sm:text-3xl font-extrabold">
                         {{ $value }}
                     </p>
                 </div>

@@ -13,9 +13,11 @@ body{
 }
 
 /* Heading menggunakan Plus Jakarta Sans */
+h1, h2, h3, h4, h5, h6,
 .auth__logo,
 .auth__copy h2,
-.auth__title {
+.auth__title,
+.role__title {
     font-family: 'Plus Jakarta Sans', sans-serif;
 }
 

@@ -23,10 +23,10 @@
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div class="min-w-0">
           @if ($job)
-            <a href="{{ route('jobs.show', $job) }}" class="text-lg font-extrabold hover:underline">{{ $job->judul }}</a>
+            <a href="{{ route('jobs.show', $job) }}" class="font-heading text-lg font-extrabold hover:underline">{{ $job->judul }}</a>
             <p class="text-sm text-samben-green/70 mt-0.5">{{ $job->business->nama_usaha ?? '-' }}</p>
           @else
-            <p class="text-lg font-extrabold">Lowongan sudah dihapus</p>
+            <p class="font-heading text-lg font-extrabold">Lowongan sudah dihapus</p>
           @endif
         </div>
         <span class="rounded-full px-3 py-1 text-xs font-extrabold {{ $cls }}">{{ $label }}</span>
